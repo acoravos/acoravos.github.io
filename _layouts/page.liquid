@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{% if page._styles %}
+  <!-- Page/Post style -->
+  <style type="text/css">
+    {{ page._styles }}
+  </style>
+{% endif %}
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+  </header>
+
+  <article>
+    {{ content }}
+  </article>
+
+  {% if page.related_publications %}
+    <h2>References</h2>
+    <div class="publications">
+      {% bibliography --cited_in_order %}
+    </div>
+  {% endif %}
+
+  {% comment %}
+    Local override of al_folio_core's page layout: adds the social icons from
+    _data/socials.yml to the bottom of every page, matching the home page.
+    Set `social: false` in a page's front matter to hide them.
+  {% endcomment %}
+  {% unless page.social == false %}
+    <div class="social mt-5">
+      <div class="contact-icons">{% social_links %}</div>
+    </div>
+  {% endunless %}
+
+  {% if site.plugins contains 'al_comments' %}
+    {% include plugins/al_comments.liquid %}
+  {% endif %}
+</div>
